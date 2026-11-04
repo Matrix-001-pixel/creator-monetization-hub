@@ -71,6 +71,8 @@
     </div>
 
     <script>
+      const API_BASE = 'https://creator-monetization-hub-2.onrender.com/api';
+
       document.getElementById('signup-form').addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -83,7 +85,7 @@
         };
 
         try {
-          const response = await fetch('http://localhost:4000/api/auth/register', {
+          const response = await fetch(`${API_BASE}/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -101,7 +103,10 @@
           alert('Account created! Redirecting to dashboard...');
           window.location.href = 'dashboard.html';
         } catch (error) {
-          alert('Error creating account: ' + error.message);
+          const message = error instanceof TypeError
+            ? 'Cannot reach the account service. Check your connection and try again.'
+            : error.message;
+          alert('Error creating account: ' + message);
         }
       });
     </script>
